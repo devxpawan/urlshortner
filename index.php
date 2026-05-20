@@ -22,7 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         
         if ($urlModel->create($originalUrl, $shortCode)) {
-            $shortUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/' . $shortCode;
+            $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+            $baseDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
+            $baseDir = rtrim($baseDir, '/') . '/';
+            $shortUrl = $protocol . $_SERVER['HTTP_HOST'] . $baseDir . $shortCode;
             $success = 'URL shortened successfully!';
         } else {
             $error = 'Failed to shorten URL.';
